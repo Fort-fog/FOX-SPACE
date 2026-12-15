@@ -5,6 +5,11 @@ report and a GTK3 graphical frontend.
 **The core uses zero external crates** — only `std` (hand-rolled SHA-256,
 CLI parser, JSON writer, thread-pool over `std::thread`).
 
+**Status: v0.1.0 beta (Linux).** Free to use, modify and share under the MIT
+license. Feedback and bug reports from other Linux users are welcome.
+Run the analyzer as a regular user. This is a read-only analysis tool,
+not an automatic file cleaner.
+
 ```
    /\_/\     FOX SPACE
   ( o.o )    v0.1.0 — duplicate finder & disk usage analyzer
@@ -83,12 +88,13 @@ a `.desktop` entry, refreshing the desktop/icon caches when available.
 2. **Prefix fingerprint** — SHA-256 of the first 4 KiB splits same-size groups.
 3. **Full SHA-256** — only survivors are hashed completely (parallel workers).
 4. **Byte confirmation** — hash-matched files are compared byte-for-byte,
-   so false positives are impossible by construction.
+   to verify matches for files that remain unchanged during analysis.
 5. **Hard-link collapse** — paths sharing an inode count as one copy and are
-   annotated `(+N hardlinks)`, so reclaimable space is never overestimated.
+   annotated `(+N hardlinks)` to improve reclaimable-space estimates.
 
-**Reclaimable space is measured, not guessed.** A group reports the bytes
-actually freed when every listed path but one is deleted:
+**Reclaimable space is an estimate based on allocated blocks.** Actual free
+space may differ due to reflinks, snapshots, open files, compression or
+concurrent changes:
 
 - *Sparse files* count their allocated blocks (`st_blocks × 512`), never
   the apparent size — a 64 MiB hole-filled duplicate frees a few KiB.
@@ -104,8 +110,8 @@ actually freed when every listed path but one is deleted:
 Silent partial results are not a thing here.
 
 `top` and `tree` are metadata-only views: they never hash anything, and
-each file is hashed exactly once even in `scan`/`dupes` (group digests are
-reused from the full-hash stage, never recomputed).
+the full-hash stage reuses group digests; candidates also undergo prefix
+hashing and byte-by-byte comparison.
 
 Symlinks and special files are skipped; unreadable directories are reported
 as warnings (human output) or in `--json` (`scan.errors`, `dupes.io_errors`).
@@ -125,3 +131,12 @@ incomplete-scan flag, sparse/external-link reclaimable accounting, CLI errors.
 ## Safety
 
 FOX SPACE only reads. It never modifies or deletes user files.
+
+### Known beta limitations
+
+- Stop may wait for the current large-file read or comparison to finish.
+- The GUI may show stale duplicate results during a new scan and does not
+  expose all duplicate-stage I/O errors. Use the CLI for detailed reports.
+- Scan results are not an atomic filesystem snapshot. Verify files and
+  estimated savings before manually deleting anything.
+- Tested on Linux; broader distribution and very large tree testing is welcome.
