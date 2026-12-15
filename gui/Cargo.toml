@@ -1,0 +1,11 @@
+[package]
+name = "fox-space-gui"
+version = "0.1.0"
+edition = "2021"
+description = "FOX SPACE — GTK3 graphical frontend for the duplicate finder & disk usage analyzer"
+license = "MIT"
+
+[dependencies]
+fox-space = { path = ".." }
+gtk = "0.18"
+pango = "0.18"

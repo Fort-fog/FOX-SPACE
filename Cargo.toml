@@ -1,0 +1,13 @@
+[workspace]
+members = ["gui"]
+
+[package]
+name = "fox-space"
+version = "0.1.0"
+edition = "2021"
+description = "FOX SPACE — duplicate finder & disk usage analyzer"
+license = "MIT"
+
+[profile.release]
+lto = true
+codegen-units = 1

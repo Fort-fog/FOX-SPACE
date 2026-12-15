@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=FOX SPACE
+GenericName=Disk usage analyzer
+Comment=Duplicate finder & disk usage analyzer
+Exec=fox-space-gui
+Icon=fox-space
+Terminal=false
+Categories=Utility;Filesystem;Archiving;
+Keywords=disk;space;duplicate;cleaner;usage;analyzer;
+StartupWMClass=fox-space-gui
