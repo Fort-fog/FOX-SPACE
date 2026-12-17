@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=FOX SPACE
+GenericName=Disk analyzer
+GenericName[ru]=Анализатор диска
+Comment=Inspect space usage and find duplicate files without deleting anything
+Comment[ru]=Анализ места и поиск дубликатов без удаления файлов
+Exec=fox-space-gui
+Icon=fox-space
+Terminal=false
+StartupWMClass=Fox-space-gui
+Categories=Utility;FileTools;
+Keywords=disk;space;duplicates;files;
+Keywords[ru]=диск;место;дубликаты;файлы;

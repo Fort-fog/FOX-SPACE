@@ -1,0 +1,67 @@
+/* FOX SPACE / «Сумерки» */
+.fox-window, .fox-window > decoration { background-color: #111522; color: #edf0fc; }
+.fox-titlebar { background: #151927; color: #f0f2fc; border: 0; border-bottom: 1px solid #282d40; min-height: 31px; padding: 3px 10px; box-shadow: none; }
+.fox-titlebar button { color: #c3cbe3; background: none; border: none; box-shadow: none; }
+.fox-titlebar button:hover { color: #ffffff; background: #2b3146; }
+.fox-root { background-color: #111522; color: #edf0fc; font-family: Ubuntu, Cantarell, sans-serif; font-size: 13px; }
+.fox-sidebar { background: linear-gradient(165deg, #1d2032, #151927); border-right: 1px solid #292e42; padding: 24px 14px 17px; min-width: 182px; }
+.fox-brand { font-size: 18px; font-weight: bold; color: #fff3e7; }
+.fox-brand-note { color: #a7aec8; font-size: 10px; font-weight: bold; }
+.fox-sidebar .eyebrow { margin-top: 21px; margin-left: 9px; margin-bottom: 5px; }
+.fox-nav { background: none; color: #aeb8d4; border: 1px solid transparent; border-radius: 9px; padding: 9px 10px; box-shadow: none; text-shadow: none; font-weight: 500; }
+.fox-nav:hover { color: #f1f3fc; background: #272d42; }
+.fox-nav.selected { color: #ffbf8e; background: #382937; border-color: #62414a; font-weight: bold; }
+.fox-nav:focus, .fox-button:focus, .fox-path:focus, .fox-select button:focus, .fox-group:focus { outline-style: solid; outline-width: 1px; outline-offset: -3px; outline-color: #ffa970; }
+.fox-safety { border: 1px solid #30364b; border-radius: 11px; background: #1d2232; padding: 11px; }
+.fox-footer { color: #939bb7; font-size: 10px; margin: 4px 3px 0; }
+.fox-heading { font-size: 30px; font-weight: bold; color: #f3f4fd; }
+.eyebrow { color: #adb7d3; font-weight: bold; font-size: 10px; }
+.fox-accent { color: #ffae78; }
+.fox-muted { color: #a8b1ce; }
+.fox-small { color: #acb6d2; font-size: 11px; }
+.fox-title { color: #f3f4fd; font-size: 17px; font-weight: bold; }
+.fox-subtitle { color: #e6eafb; font-weight: bold; }
+.fox-card { background-color: #1a1f2f; border: 1px solid #30364b; border-radius: 14px; padding: 15px; }
+.fox-controls { background-color: #1b2031; border: 1px solid #353b53; border-radius: 13px; padding: 12px 14px; }
+.fox-path, .fox-select button { outline-color: #ffad75; text-shadow: none; box-shadow: none; color: #eef0fb; background: #111522; border: 1px solid #3c435e; border-radius: 8px; padding: 3px 9px; min-height: 28px; caret-color: #ffad75; }
+.fox-path selection { color: #ffffff; background: #62557b; }
+.fox-path:disabled, .fox-select button:disabled { color: #a1a9c6; }
+.fox-select button { min-height: 21px; font-size: 11px; }
+.fox-option { color: #bbc4df; font-size: 11px; }
+.fox-option check { border-radius: 4px; background: #111522; border: 1px solid #525b77; color: #161922; }
+.fox-option check:checked { background: #ffa66f; border-color: #ffa66f; }
+.fox-option:disabled { color: #939dbb; }
+.fox-button { box-shadow: none; text-shadow: none; border: 1px solid #424964; background: #2a3046; color: #eef1fc; border-radius: 8px; padding: 4px 11px; font-weight: bold; }
+.fox-button:hover { background: #363e58; }
+.fox-button:active { background: #222638; }
+.fox-button:disabled { background: #23283c; color: #929bb7; border-color: #333a50; }
+.fox-primary { background: #ffab73; border-color: #ffab73; color: #241721; }
+.fox-primary:hover { background: #ffc096; border-color: #ffc096; }
+.fox-primary:active { background: #ef9157; border-color: #ef9157; }
+.fox-primary:focus { outline-color: #39202c; }
+.fox-pill { padding: 5px 9px; border: 1px solid #383f56; background: #242a3d; color: #c6cde2; border-radius: 13px; font-size: 11px; font-weight: bold; }
+.fox-pill.busy, .fox-pill.warn { color: #ffbc89; background: #352a31; border-color: #674a47; }
+.fox-pill.success { color: #8fe2c9; background: #213435; border-color: #365756; }
+.fox-pill.error { color: #ffc1ba; background: #3a2a35; border-color: #704b58; }
+.fox-notice { background-color: #202638; color: #f2f4ff; border: 1px solid #343d56; border-radius: 11px; padding: 9px 12px; }
+.fox-notice.error { background: #342733; border-color: #744b57; }
+.fox-notice.warn { background: #312832; border-color: #6b4a4b; }
+.fox-notice spinner { color: #ffae78; }
+.fox-progress trough { min-height: 4px; background: #333a52; border-radius: 5px; border: 0; }
+.fox-progress progress { min-height: 4px; background: #ffa76f; border: 0; border-radius: 5px; }
+.fox-chart progress { background: #80dbc3; }
+.fox-scroll { border: none; background: transparent; }
+.fox-scroll scrollbar trough { background: #141827; }
+.fox-scroll scrollbar slider { background: #454e69; border: 2px solid #141827; border-radius: 9px; }
+.fox-hero { background: linear-gradient(122deg, #262840, #302639 70%, #432e3a); border: 1px solid #564357; border-radius: 17px; padding: 26px; }
+.fox-hero-title { font-size: 30px; color: #fff3e9; font-weight: bold; }
+.fox-hero-text { color: #d3cde0; font-size: 13px; }
+.image-tile { border-radius: 9px; padding: 7px; color: #8fe2ca; background-color: #25393d; }
+.image-tile.peach { color: #ffbb88; background-color: #3c2c38; }
+.image-tile.lilac { color: #bec4ff; background-color: #303453; }
+.fox-metric { font-size: 24px; color: #f2f4ff; font-weight: bold; }
+.fox-divider { background: #30364b; min-height: 1px; }
+.fox-group { color: #dbe1f7; border: 1px solid #343b54; background: #202638; border-radius: 10px; padding: 8px 11px; }
+.fox-group:hover { border-color: #64536d; }
+.fox-paths, .fox-paths text { color: #dce1f6; background: #151a2a; font-family: monospace; font-size: 11px; }
+.fox-paths selection { color: white; background: #62557b; }

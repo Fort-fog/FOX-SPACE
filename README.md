@@ -1,142 +1,62 @@
-# FOX SPACE 🦊
+# FOX SPACE — two independent AI implementations 🦊
 
-Duplicate finder & disk usage analyzer — pure Rust core with a console
-report and a GTK3 graphical frontend.
-**The core uses zero external crates** — only `std` (hand-rolled SHA-256,
-CLI parser, JSON writer, thread-pool over `std::thread`).
+A public experiment in autonomous software development on Ubuntu Linux. Two AI agents independently created a read-only disk usage analyzer and duplicate finder in Rust using NIGHTHAND. Both produced a CLI and a working GTK3 desktop application. These are separate implementations, not forks of each other.
 
-**Status: v0.1.0 beta (Linux).** Free to use, modify and share under the MIT
-license. Feedback and bug reports from other Linux users are welcome.
-Run the analyzer as a regular user. This is a read-only analysis tool,
-not an automatic file cleaner.
+## Choose an implementation
 
-```
-   /\_/\     FOX SPACE
-  ( o.o )    v0.1.0 — duplicate finder & disk usage analyzer
-   > ^ <     root: ~/Downloads
+| Version | Model | Development passes | Architecture |
+| --- | --- | ---: | --- |
+| [Qwen4-IQ3 — Ryzhaya (Лиса)](Qwen4-IQ3/) | Local Qwen4 IQ3_XXS, RX 7800 XT | 3 | Rust standard-library core, parallel SHA-256, GTK3 GUI |
+| [GPT-6.2-Sol — ChatGPT](GPT-6.2-Sol/) | Cloud GPT-6.2 Sol, High | 2 | Rust, BLAKE3 with byte confirmation, GTK3 GUI |
 
-SUMMARY
-───────
-  1482 files in 203 dirs — 4.1 GB total, scanned in 41.20ms
+The Qwen4 source is the original public FOX SPACE release, preserved byte-for-byte in its own directory. The GPT source is the independent final CLI + GUI project. Each directory has its original README, source, tests and assets. Neither implementation deletes user files by design. Ordinary reads can change access timestamps.
 
-TOP DIRECTORIES (under ~/Downloads)
-─────────────────────────────────────
-  ████████████████░░░░░░░░ 2.1 GB  51.2%  ~/Downloads/videos   87 files
-  ...
+## How the experiment was conducted
 
-DUPLICATE FILES
-───────────────
-  #1  293 KB  3 copies, 586 KB wasted
-    ├─ /home/user/Downloads/photo.jpg
-    ├─ /home/user/Downloads/backup/photo.jpg  (+1 hardlink)
-    sha256:e35563611edabf0f…
-  TOTAL RECLAIMABLE: 586 KB
-```
+The operator gave short natural-language requests rather than a detailed technical specification. The agents chose the architecture, dependencies, algorithms and appearance themselves, wrote code through Bash, compiled and tested it on the same Ubuntu PC under separate unprivileged Linux users. The system administrator prepared the isolated environments, reviewed results and launched the final applications. Qwen4 inference ran locally; GPT inference ran in the cloud while its tools and builds ran locally.
 
-## Usage
+- **Qwen4:** initial CLI implementation; a second pass to correct problems identified during review; then a graphical version.
+- **GPT-6.2 Sol High:** initial CLI implementation; then a graphical version in the same session. The GPT agent also corrected its own build and GUI test failures during these two passes.
 
-```
-fox-space scan <PATH>   Full report: summary, top dirs, largest files, dupes
-fox-space tree <PATH>   Directory size tree
-fox-space top  <PATH>   Largest files
-fox-space dupes <PATH>  Duplicate files only
-```
+Both final applications were launched on the real desktop and scanned the same Downloads directory. Each reported **23,604 duplicate groups**. This is a matching aggregate result, not proof that every group or file was independently matched. The Qwen4 version reported an estimated 1.52 GB of reclaimable space; the GPT version displayed 1.6 GiB of redundant logical bytes. These metrics have different meanings and should not be equated. GPT displayed 14.7 s for that scan; the operator described the programs as roughly comparable in everyday scans, but no controlled paired timing benchmark was recorded.
 
-Useful flags: `--min-size 10M`, `-j/--threads N`, `--depth N`, `--limit N`,
-`--all`, `--no-hidden`, `--json`, `--no-color`.
-Colors auto-disable when not a TTY or when `NO_COLOR` is set; force with `FOX_COLOR=1`.
+| Logged development results | Qwen4 IQ3 | GPT-6.2 Sol High |
+| --- | ---: | ---: |
+| Initial CLI pass | 20 min 57 s | 12 min 22 s |
+| Separate correction pass | 13 min 39 s | Within the two development passes |
+| GUI stage | 62 min 54 s (service runtime) | 14 min 59 s (task runtime) |
+| Final automated Rust tests reported | 33 | 13 |
 
-## Graphical interface (FOX SPACE GUI)
+These are observations from the development logs, not a controlled benchmark. The programs differ in features, implementation choices, toolchain preparation, memory/Teacher context, execution environment and timing boundaries. Test counts do not measure equivalent coverage. The local Qwen4 version's **core** has no external Rust crates; its GUI does use GTK dependencies. Both versions are working beta applications, not certified or guaranteed free of bugs.
 
-The same scanning engine, wrapped in a GTK3 frontend (`gui/` crate,
-`fox-space-gui`):
+### Build and run separately
 
-- **Overview** — summary cards (files, folders, total, scan time,
-  reclaimable), largest folders and largest files with proportional bars.
-- **Duplicates** — groups sorted by wasted space, expandable to the exact
-  files, live filter by path or hash, copy path / copy hash / open folder.
-- **Tree** — collapsible directory tree with size bars and file counts.
-- Header bar with folder picker, min-size filter, hidden-files toggle and
-  a threads counter; hamburger menu with dark theme, About and Quit.
-- Scans run on a background worker; the UI stays responsive and progress
-  is cancellable via **Stop**.
+For Ubuntu, install Rust/Cargo and the GTK3 development packages (`pkg-config`, `libgtk-3-dev`) if they are not already available. Follow the requirements in each implementation's README. The existing root build instructions have moved into `Qwen4-IQ3/README.md`.
 
-```
-cargo build --release --workspace   # builds fox-space and fox-space-gui
-./target/release/fox-space-gui [PATH]
+Qwen4:
+
+```sh
+cd Qwen4-IQ3
+cargo build --release --workspace --locked
+./target/release/fox-space-gui
 ```
 
-Runtime requirement: GTK 3 (`libgtk-3-0` on Debian/Ubuntu, `gtk3` on
-Arch/Fedora). The icon is embedded, so the binary is self-contained.
+GPT (from the repository root):
 
-## Packaging
-
-```
-packaging/make-dist.sh              # builds + packs dist/fox-space-<ver>-linux-x86_64.tar.gz
-packaging/install.sh                # from the tarball or repo: install to /usr/local
-packaging/install.sh --user         # or per-user into ~/.local (no root)
-PREFIX=/opt/fox packaging/install.sh   # custom prefix
+```sh
+cd GPT-6.2-Sol
+cargo build --release --locked --features gui --bin fox-space-gui
+./target/release/fox-space-gui
 ```
 
-The tarball carries both binaries, the icon set and `install.sh`; the
-installer places binaries in `bin/`, icons in the hicolor icon theme and
-a `.desktop` entry, refreshing the desktop/icon caches when available.
+**Do not install both versions into the same bin/icon/desktop-entry locations.** Their original executable names are identical (`fox-space` and `fox-space-gui`). Run them from their separate build directories for side-by-side testing. The original applications and installer scripts are unchanged.
 
-## How duplicate detection works (staged, cheap-first)
+## Русский
 
-1. **Size grouping** — files of different sizes can never be duplicates.
-2. **Prefix fingerprint** — SHA-256 of the first 4 KiB splits same-size groups.
-3. **Full SHA-256** — only survivors are hashed completely (parallel workers).
-4. **Byte confirmation** — hash-matched files are compared byte-for-byte,
-   to verify matches for files that remain unchanged during analysis.
-5. **Hard-link collapse** — paths sharing an inode count as one copy and are
-   annotated `(+N hardlinks)` to improve reclaimable-space estimates.
+Две независимые реализации FOX SPACE от локальной Qwen4 IQ3 (Рыжая) и облачной GPT-6.2 Sol High. Модели работали через NIGHTHAND под отдельными непривилегированными пользователями Ubuntu. Вместо подробного ТЗ — короткие задания, самостоятельный выбор архитектуры и дизайна, сборка и реальные испытания. У Рыжей было три прохода (CLI, исправления, GUI), у GPT — два (CLI и GUI). На одном реальном каталоге обе программы показали 23 604 группы дубликатов. Исходники сохранены без правок; это две самостоятельные программы, а не одна объединённая кодовая база. Результат демонстрирует практическую работоспособность, но не является строгим сравнительным бенчмарком.
 
-**Reclaimable space is an estimate based on allocated blocks.** Actual free
-space may differ due to reflinks, snapshots, open files, compression or
-concurrent changes:
+## License and feedback
 
-- *Sparse files* count their allocated blocks (`st_blocks × 512`), never
-  the apparent size — a 64 MiB hole-filled duplicate frees a few KiB.
-- *Hard links outside the scan* pin an inode: if `nlink` exceeds the links
-  seen inside the tree, deleting the listed paths frees nothing, so such
-  copies contribute 0 (and are annotated `+N link(s) outside scan`).
-- `--json` exposes the raw facts per file (`hardlinks`, `nlink`) plus the
-  computed `reclaimable` per group, so you can audit the math.
+Project source is shared under the repository's MIT license; dependencies retain their own licenses. See [LICENSE](LICENSE). The applications are beta, read-only analyzers, not automatic cleanup tools. Review each version's limitations before taking any action on its reports. Feedback and reproducible bug reports are welcome.
 
-**Incomplete scans are loud.** Any unreadable directory or file flips
-`scan.complete` to `false` (JSON) and prints an `⚠ INCOMPLETE SCAN` line
-(human output); duplicate detection reports its own `dupes.complete`.
-Silent partial results are not a thing here.
-
-`top` and `tree` are metadata-only views: they never hash anything, and
-the full-hash stage reuses group digests; candidates also undergo prefix
-hashing and byte-by-byte comparison.
-
-Symlinks and special files are skipped; unreadable directories are reported
-as warnings (human output) or in `--json` (`scan.errors`, `dupes.io_errors`).
-
-## Testing
-
-```
-cargo test          # 22 unit + 11 end-to-end tests (real binary on sandboxes)
-cargo clippy --all-targets   # zero warnings
-```
-
-E2E tests cover: exact duplicates, same-size near-duplicates (must NOT match),
-hard links, symlinks, min-size filtering, JSON validity (including newline,
-quote and control-char paths in the root), tree `--depth` in JSON, the
-incomplete-scan flag, sparse/external-link reclaimable accounting, CLI errors.
-
-## Safety
-
-FOX SPACE only reads. It never modifies or deletes user files.
-
-### Known beta limitations
-
-- Stop may wait for the current large-file read or comparison to finish.
-- The GUI may show stale duplicate results during a new scan and does not
-  expose all duplicate-stage I/O errors. Use the CLI for detailed reports.
-- Scan results are not an atomic filesystem snapshot. Verify files and
-  estimated savings before manually deleting anything.
-- Tested on Linux; broader distribution and very large tree testing is welcome.
+Technology for humanity, not war. ☮
